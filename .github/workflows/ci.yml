@@ -3,11 +3,9 @@ name: Telegram Clone CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,14 +26,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Show project files
+        run: ls -la
+
       - name: Check HTML
-        run: test -f index.html
+        run: test -f ./index.html
 
       - name: Check CSS
-        run: test -f style.css
+        run: test -f ./style.css
 
       - name: Check JavaScript
-        run: test -f script.js
+        run: test -f ./script.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -46,7 +47,7 @@ jobs:
           path: .
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
